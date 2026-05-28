@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Diagrama de Clases – Sistema de Gestión de Citas Médicas</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0f172a; font-family: 'Consolas', 'Courier New', monospace; color: #e2e8f0; }
+
+  .page-header {
+    background: linear-gradient(135deg, #0a2342 0%, #1a5276 100%);
+    padding: 24px 40px;
+    border-bottom: 3px solid #148F77;
+  }
+  .page-header h1 { font-size: 22px; font-family: Calibri, Arial, sans-serif; color: #1abc9c; font-weight: 700; }
+  .page-header p  { font-size: 13px; color: #94a3b8; margin-top: 4px; font-family: Calibri, Arial, sans-serif; }
+
+  .diagram-wrap { padding: 32px 20px; overflow-x: auto; }
+
+  svg { display: block; margin: 0 auto; }
+
+  /* UML Class boxes */
+  .cls-box rect.header { rx: 0; }
+  .cls-box text { font-family: 'Consolas', 'Courier New', monospace; }
+
+  /* Legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 16px 40px 28px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; font-family: Calibri, Arial, sans-serif; color: #94a3b8; }
+  .legend-line { width: 40px; height: 2px; }
+  .legend-line.inheritance { background: #1abc9c; }
+  .legend-line.association { background: #e67e22; border-top: 2px dashed #e67e22; height: 0; }
+  .legend-line.composition { background: #3b82f6; }
+  .legend-line.aggregation { background: #a78bfa; border-top: 2px dashed #a78bfa; height: 0; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>📐 Diagrama de Clases — Sistema de Gestión de Citas Médicas</h1>
+  <p>Autor: Johan Caicedo &nbsp;|&nbsp; Algoritmos I &nbsp;|&nbsp; Universidad de la Costa (CUC) &nbsp;|&nbsp; Mayo 2026</p>
+</div>
+
+<div class="diagram-wrap">
+<svg width="1340" height="980" viewBox="0 0 1340 980" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Arrow heads -->
+    <marker id="arr-inherit" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <polygon points="0,0 12,6 0,12" fill="none" stroke="#1abc9c" stroke-width="1.5"/>
+    </marker>
+    <marker id="arr-assoc" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <polyline points="0,0 8,5 0,10" fill="none" stroke="#e67e22" stroke-width="1.5"/>
+    </marker>
+    <marker id="arr-comp" markerWidth="14" markerHeight="10" refX="0" refY="5" orient="auto">
+      <polygon points="0,5 6,0 12,5 6,10" fill="#3b82f6" stroke="#3b82f6"/>
+      <polyline points="12,5 14,5" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+    </marker>
+    <marker id="arr-comp-end" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polyline points="0,0 6,4 0,8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+    </marker>
+    <marker id="arr-aggr" markerWidth="14" markerHeight="10" refX="0" refY="5" orient="auto">
+      <polygon points="0,5 6,0 12,5 6,10" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+    </marker>
+    <marker id="arr-aggr-end" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polyline points="0,0 6,4 0,8" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- CLASS: Persona (Abstract) — center top  -->
+  <!-- ════════════════════════════════════════ -->
+  <g id="cls-Persona" transform="translate(490, 20)">
+    <!-- Header -->
+    <rect x="0" y="0" width="280" height="36" fill="#1a5276" rx="4" ry="4"/>
+    <rect x="0" y="16" width="280" height="20" fill="#1a5276"/>
+    <text x="140" y="14" text-anchor="middle" fill="#1abc9c" font-size="11" font-style="italic">«abstract»</text>
+    <text x="140" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Persona</text>
+    <!-- Attributes -->
+    <rect x="0" y="36" width="280" height="128" fill="#0f2744"/>
+    <line x1="0" y1="36" x2="280" y2="36" stroke="#1abc9c" stroke-width="1"/>
+    <text x="8" y="52" fill="#94a3b8" font-size="11">– __cedula: str</text>
+    <text x="8" y="67" fill="#94a3b8" font-size="11">– __nombre: str</text>
+    <text x="8" y="82" fill="#94a3b8" font-size="11">– __telefono: str</text>
+    <text x="8" y="97" fill="#94a3b8" font-size="11">– __email: str</text>
+    <text x="8" y="112" fill="#94a3b8" font-size="11">– __fecha_nacimiento: date</text>
+    <!-- Methods -->
+    <rect x="0" y="164" width="280" height="116" fill="#0d2035"/>
+    <line x1="0" y1="164" x2="280" y2="164" stroke="#334155" stroke-width="1"/>
+    <text x="8" y="180" fill="#7dd3fc" font-size="11">+ get_cedula(): str</text>
+    <text x="8" y="195" fill="#7dd3fc" font-size="11">+ get_nombre(): str</text>
+    <text x="8" y="210" fill="#7dd3fc" font-size="11">+ set_telefono(str)</text>
+    <text x="8" y="225" fill="#7dd3fc" font-size="11">+ set_email(str)</text>
+    <text x="8" y="240" fill="#7dd3fc" font-size="11">+ calcular_edad(): int</text>
+    <text x="8" y="255" fill="#fbbf24" font-size="11" font-style="italic">+ obtener_informacion(): str  «abstract»</text>
+    <text x="8" y="270" fill="#7dd3fc" font-size="11">+ actualizar_contacto(str, str)</text>
+    <!-- Border -->
+    <rect x="0" y="0" width="280" height="280" fill="none" stroke="#1abc9c" stroke-width="1.5" rx="4" ry="4"/>
+  </g>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- CLASS: Paciente                          -->
+  <!-- ════════════════════════════════════════ -->
+  <g id="cls-Paciente" transform="translate(50, 380)">
+    <rect x="0" y="0" width="260" height="36" fill="#148F77" rx="4" ry="4"/>
+    <rect x="0" y="16" width="260" height="20" fill="#148F77"/>
+    <text x="130" y="14" text-anchor="middle" fill="#d1fae5" font-size="10" font-style="italic">«extends Persona»</text>
+    <text x="130" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Paciente</text>
+    <rect x="0" y="36" width="260" height="132" fill="#0f2744"/>
+    <line x1="0" y1="36" x2="260" y2="36" stroke="#1abc9c" stroke-width="1"/>
+    <text x="8" y="52" fill="#94a3b8" font-size="10">– __codigo_paciente: str</text>
+    <text x="8" y="66" fill="#94a3b8" font-size="10">– __tipo_sangre: str</text>
+    <text x="8" y="80" fill="#94a3b8" font-size="10">– __historial_medico: str</text>
+    <text x="8" y="94" fill="#94a3b8" font-size="10">– __alergias: list[str]</text>
+    <text x="8" y="108" fill="#94a3b8" font-size="10">– __citas: list[Cita]</text>
+    <text x="8" y="127" fill="#64748b" font-size="10" font-style="italic">  (+ atributos heredados)</text>
+    <rect x="0" y="168" width="260" height="138" fill="#0d2035"/>
+    <line x1="0" y1="168" x2="260" y2="168" stroke="#334155" stroke-width="1"/>
+    <text x="8" y="184" fill="#7dd3fc" font-size="10">+ get_codigo(): str</text>
+    <text x="8" y="198" fill="#7dd3fc" font-size="10">+ get_tipo_sangre(): str</text>
+    <text x="8" y="212" fill="#7dd3fc" font-size="10">+ agregar_alergia(str)</text>
+    <text x="8" y="226" fill="#7dd3fc" font-size="10">+ agregar_cita(Cita)</text>
+    <text x="8" y="240" fill="#7dd3fc" font-size="10">+ cancelar_cita(str)</text>
+    <text x="8" y="254" fill="#7dd3fc" font-size="10">+ to_dict(): dict</text>
+    <text x="8" y="268" fill="#7dd3fc" font-size="10">$ from_dict(dict): Paciente  «static»</text>
+    <text x="8" y="282" fill="#fbbf24" font-size="10">+ obtener_informacion(): str</text>
+    <text x="8" y="296" fill="#7dd3fc" font-size="10">+ actualizar_historial(str)</text>
+    <rect x="0" y="0" width="260" height="306" fill="none" stroke="#148F77" stroke-width="1.5" rx="4" ry="4"/>
+  </g>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- CLASS: Medico                            -->
+  <!-- ════════════════════════════════════════ -->
+  <g id="cls-Medico" transform="translate(490, 380)">
+    <rect x="0" y="0" width="280" height="36" fill="#148F77" rx="4" ry="4"/>
+    <rect x="0" y="16" width="280" height="20" fill="#148F77"/>
+    <text x="140" y="14" text-anchor="middle" fill="#d1fae5" font-size="10" font-style="italic">«extends Persona»</text>
+    <text x="140" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Medico</text>
+    <rect x="0" y="36" width="280" height="132" fill="#0f2744"/>
+    <line x1="0" y1="36" x2="280" y2="36" stroke="#1abc9c" stroke-width="1"/>
+    <text x="8" y="52" fill="#94a3b8" font-size="10">– __codigo_medico: str</text>
+    <text x="8" y="66" fill="#94a3b8" font-size="10">– __registro_medico: str</text>
+    <text x="8" y="80" fill="#94a3b8" font-size="10">– __especialidad: Especialidad</text>
+    <text x="8" y="94" fill="#94a3b8" font-size="10">– __disponibilidad: dict</text>
+    <text x="8" y="108" fill="#94a3b8" font-size="10">– __agenda: list[Cita]</text>
+    <text x="8" y="127" fill="#64748b" font-size="10" font-style="italic">  (+ atributos heredados)</text>
+    <rect x="0" y="168" width="280" height="140" fill="#0d2035"/>
+    <line x1="0" y1="168" x2="280" y2="168" stroke="#334155" stroke-width="1"/>
+    <text x="8" y="184" fill="#7dd3fc" font-size="10">+ get_codigo(): str</text>
+    <text x="8" y="198" fill="#7dd3fc" font-size="10">+ get_especialidad(): Especialidad</text>
+    <text x="8" y="212" fill="#7dd3fc" font-size="10">+ marcar_disponibilidad(str, list)</text>
+    <text x="8" y="226" fill="#7dd3fc" font-size="10">+ esta_disponible(datetime): bool</text>
+    <text x="8" y="240" fill="#7dd3fc" font-size="10">+ agregar_cita_agenda(Cita)</text>
+    <text x="8" y="254" fill="#7dd3fc" font-size="10">+ atender_cita(str, str)</text>
+    <text x="8" y="268" fill="#7dd3fc" font-size="10">+ consultar_agenda()</text>
+    <text x="8" y="282" fill="#fbbf24" font-size="10">+ obtener_informacion(): str</text>
+    <text x="8" y="296" fill="#7dd3fc" font-size="10">+ get_agenda(): list</text>
+    <rect x="0" y="0" width="280" height="308" fill="none" stroke="#148F77" stroke-width="1.5" rx="4" ry="4"/>
+  </g>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- CLASS: Administrativo                   -->
+  <!-- ════════════════════════════════════════ -->
+  <g id="cls-Admin" transform="translate(870, 380)">
+    <rect x="0" y="0" width="260" height="36" fill="#148F77" rx="4" ry="4"/>
+    <rect x="0" y="16" width="260" height="20" fill="#148F77"/>
+    <text x="130" y="14" text-anchor="middle" fill="#d1fae5" font-size="10" font-style="italic">«extends Persona»</text>
+    <text x="130" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Administrativo</text>
+    <rect x="0" y="36" width="260" height="118" fill="#0f2744"/>
+    <line x1="0" y1="36" x2="260" y2="36" stroke="#1abc9c" stroke-width="1"/>
+    <text x="8" y="52" fill="#94a3b8" font-size="10">– __codigo_empleado: str</text>
+    <text x="8" y="66" fill="#94a3b8" font-size="10">– __cargo: str</text>
+    <text x="8" y="80" fill="#94a3b8" font-size="10">– __citas_gestionadas: int</text>
+    <text x="8" y="99" fill="#64748b" font-size="10" font-style="italic">  (+ atributos heredados)</text>
+    <rect x="0" y="154" width="260" height="125" fill="#0d2035"/>
+    <line x1="0" y1="154" x2="260" y2="154" stroke="#334155" stroke-width="1"/>
+    <text x="8" y="170" fill="#7dd3fc" font-size="10">+ get_codigo_empleado(): str</text>
+    <text x="8" y="184" fill="#7dd3fc" font-size="10">+ agendar_cita_para(...): Cita</text>
+    <text x="8" y="198" fill="#7dd3fc" font-size="10">+ cancelar_cita(Cita, str)</text>
+    <text x="8" y="212" fill="#7dd3fc" font-size="10">+ buscar_medico_disponible(...)</text>
+    <text x="8" y="226" fill="#7dd3fc" font-size="10">+ generar_reporte(sistema): str</text>
+    <text x="8" y="240" fill="#fbbf24" font-size="10">+ obtener_informacion(): str</text>
+    <rect x="0" y="0" width="260" height="279" fill="none" stroke="#148F77" stroke-width="1.5" rx="4" ry="4"/>
+  </g>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- CLASS: Especialidad                     -->
+  <!-- ════════════════════════════════════════ -->
+  <g id="cls-Especialidad" transform="translate(870, 20)">
+    <rect x="0" y="0" width="220" height="30" fill="#c0392b" rx="4" ry="4"/>
+    <rect x="0" y="15" width="220" height="15" fill="#c0392b"/>
+    <text x="110" y="23" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Especialidad</text>
+    <rect x="0" y="30" width="220" height="88" fill="#0f2744"/>
+    <line x1="0" y1="30" x2="220" y2="30" stroke="#e74c3c" stroke-width="1"/>
+    <text x="8" y="46" fill="#94a3b8" font-size="10">– __codigo: str</text>
+    <text x="8" y="60" fill="#94a3b8" font-size="10">– __nombre: str</text>
+    <text x="8" y="74" fill="#94a3b8" font-size="10">– __descripcion: str</text>
+    <text x="8" y="88" fill="#94a3b8" font-size="10">– __duracion_cita: int</text>
+    <rect x="0" y="118" width="220" height="68" fill="#0d2035"/>
+    <line x1="0" y1="118" x2="220" y2="118" stroke="#334155" stroke-width="1"/>
+    <text x="8" y="134" fill="#7dd3fc" font-size="10">+ get_codigo(): str</text>
+    <text x="8" y="148" fill="#7dd3fc" font-size="10">+ get_nombre(): str</text>
+    <text x="8" y="162" fill="#7dd3fc" font-size="10">+ get_duracion_cita(): int</text>
+    <text x="8" y="176" fill="#7dd3fc" font-size="10">+ obtener_info(): str</text>
+    <rect x="0" y="0" width="220" height="186" fill="none" stroke="#e74c3c" stroke-width="1.5" rx="4" ry="4"/>
+  </g>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- CLASS: Consultorio                      -->
+  <!-- ════════════════════════════════════════ -->
+  <g id="cls-Consultorio" transform="translate(1110, 20)">
+    <rect x="0" y="0" width="210" height="30" fill="#e67e22" rx="4" ry="4"/>
+    <rect x="0" y="15" width="210" height="15" fill="#e67e22"/>
+    <text x="105" y="23" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Consultorio</text>
+    <rect x="0" y="30" width="210" height="88" fill="#0f2744"/>
+    <line x1="0" y1="30" x2="210" y2="30" stroke="#e67e22" stroke-width="1"/>
+    <text x="8" y="46" fill="#94a3b8" font-size="10">– __numero: str</text>
+    <text x="8" y="60" fill="#94a3b8" font-size="10">– __piso: int</text>
+    <text x="8" y="74" fill="#94a3b8" font-size="10">– __especialidad_asignada: str</text>
+    <text x="8" y="88" fill="#94a3b8" font-size="10">– __disponible: bool</text>
+    <rect x="0" y="118" width="210" height="82" fill="#0d2035"/>
+    <line x1="0" y1="118" x2="210" y2="118" stroke="#334155" stroke-width="1"/>
+    <text x="8" y="134" fill="#7dd3fc" font-size="10">+ get_numero(): str</text>
+    <text x="8" y="148" fill="#7dd3fc" font-size="10">+ get_piso(): int</text>
+    <text x="8" y="162" fill="#7dd3fc" font-size="10">+ is_disponible(): bool</text>
+    <text x="8" y="176" fill="#7dd3fc" font-size="10">+ habilitar()</text>
+    <text x="8" y="190" fill="#7dd3fc" font-size="10">+ deshabilitar()</text>
+    <rect x="0" y="0" width="210" height="200" fill="none" stroke="#e67e22" stroke-width="1.5" rx="4" ry="4"/>
+  </g>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- CLASS: Cita                             -->
+  <!-- ════════════════════════════════════════ -->
+  <g id="cls-Cita" transform="translate(490, 750)">
+    <rect x="0" y="0" width="280" height="30" fill="#7c3aed" rx="4" ry="4"/>
+    <rect x="0" y="15" width="280" height="15" fill="#7c3aed"/>
+    <text x="140" y="23" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Cita</text>
+    <rect x="0" y="30" width="280" height="120" fill="#0f2744"/>
+    <line x1="0" y1="30" x2="280" y2="30" stroke="#a78bfa" stroke-width="1"/>
+    <text x="8" y="46" fill="#94a3b8" font-size="10">– __codigo: str</text>
+    <text x="8" y="60" fill="#94a3b8" font-size="10">– __paciente: Paciente</text>
+    <text x="8" y="74" fill="#94a3b8" font-size="10">– __medico: Medico</text>
+    <text x="8" y="88" fill="#94a3b8" font-size="10">– __consultorio: Consultorio</text>
+    <text x="8" y="102" fill="#94a3b8" font-size="10">– __fecha_hora: datetime</text>
+    <text x="8" y="116" fill="#94a3b8" font-size="10">– __motivo: str</text>
+    <text x="8" y="130" fill="#94a3b8" font-size="10">– __estado: str  {programada|confirmada|atendida|cancelada}</text>
+    <text x="8" y="144" fill="#94a3b8" font-size="10">– __observaciones: str</text>
+    <rect x="0" y="150" width="280" height="96" fill="#0d2035"/>
+    <line x1="0" y1="150" x2="280" y2="150" stroke="#334155" stroke-width="1"/>
+    <text x="8" y="166" fill="#7dd3fc" font-size="10">+ get_codigo(): str</text>
+    <text x="8" y="180" fill="#7dd3fc" font-size="10">+ get_estado(): str</text>
+    <text x="8" y="194" fill="#7dd3fc" font-size="10">+ confirmar()</text>
+    <text x="8" y="208" fill="#7dd3fc" font-size="10">+ cancelar(str)</text>
+    <text x="8" y="222" fill="#7dd3fc" font-size="10">+ atender(str)</text>
+    <text x="8" y="236" fill="#7dd3fc" font-size="10">+ obtener_detalles(): str</text>
+    <rect x="0" y="0" width="280" height="246" fill="none" stroke="#a78bfa" stroke-width="1.5" rx="4" ry="4"/>
+  </g>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- CLASS: SistemaGestion (Facade)          -->
+  <!-- ════════════════════════════════════════ -->
+  <g id="cls-Sistema" transform="translate(50, 750)">
+    <rect x="0" y="0" width="280" height="36" fill="#0a2342" rx="4" ry="4"/>
+    <rect x="0" y="16" width="280" height="20" fill="#0a2342"/>
+    <text x="140" y="14" text-anchor="middle" fill="#60a5fa" font-size="10" font-style="italic">«Facade / Controller»</text>
+    <text x="140" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">SistemaGestion</text>
+    <rect x="0" y="36" width="280" height="118" fill="#0f2744"/>
+    <line x1="0" y1="36" x2="280" y2="36" stroke="#3b82f6" stroke-width="1"/>
+    <text x="8" y="52" fill="#94a3b8" font-size="10">– __nombre: str</text>
+    <text x="8" y="66" fill="#94a3b8" font-size="10">– __pacientes: dict[str, Paciente]</text>
+    <text x="8" y="80" fill="#94a3b8" font-size="10">– __medicos: dict[str, Medico]</text>
+    <text x="8" y="94" fill="#94a3b8" font-size="10">– __consultorios: dict[str, Consultorio]</text>
+    <text x="8" y="108" fill="#94a3b8" font-size="10">– __citas: dict[str, Cita]</text>
+    <text x="8" y="122" fill="#94a3b8" font-size="10">– __contador_citas: int</text>
+    <rect x="0" y="154" width="280" height="124" fill="#0d2035"/>
+    <line x1="0" y1="154" x2="280" y2="154" stroke="#334155" stroke-width="1"/>
+    <text x="8" y="170" fill="#7dd3fc" font-size="10">+ registrar_paciente(Paciente)</text>
+    <text x="8" y="184" fill="#7dd3fc" font-size="10">+ registrar_medico(Medico)</text>
+    <text x="8" y="198" fill="#7dd3fc" font-size="10">+ registrar_consultorio(Consultorio)</text>
+    <text x="8" y="212" fill="#7dd3fc" font-size="10">+ crear_cita(...): Cita</text>
+    <text x="8" y="226" fill="#7dd3fc" font-size="10">+ guardar_pacientes_json(str)</text>
+    <text x="8" y="240" fill="#7dd3fc" font-size="10">+ cargar_pacientes_json(str)</text>
+    <text x="8" y="254" fill="#7dd3fc" font-size="10">+ generar_estadisticas(): str</text>
+    <text x="8" y="268" fill="#7dd3fc" font-size="10">+ listar_pacientes()</text>
+    <rect x="0" y="0" width="280" height="278" fill="none" stroke="#3b82f6" stroke-width="2" rx="4" ry="4"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- RELATIONSHIPS                               -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <!-- Herencia: Persona → Paciente (↓ left) -->
+  <line x1="560" y1="300" x2="560" y2="350" stroke="#1abc9c" stroke-width="2"/>
+  <line x1="560" y1="350" x2="180" y2="350" stroke="#1abc9c" stroke-width="2"/>
+  <line x1="180" y1="350" x2="180" y2="380" stroke="#1abc9c" stroke-width="2" marker-end="url(#arr-inherit)"/>
+  <text x="340" y="342" text-anchor="middle" fill="#1abc9c" font-size="10">herencia</text>
+
+  <!-- Herencia: Persona → Medico (↓ center) -->
+  <line x1="630" y1="300" x2="630" y2="380" stroke="#1abc9c" stroke-width="2" marker-end="url(#arr-inherit)"/>
+
+  <!-- Herencia: Persona → Administrativo (↓ right) -->
+  <line x1="630" y1="300" x2="630" y2="340" stroke="#1abc9c" stroke-width="2"/>
+  <line x1="630" y1="340" x2="1000" y2="340" stroke="#1abc9c" stroke-width="2"/>
+  <line x1="1000" y1="340" x2="1000" y2="380" stroke="#1abc9c" stroke-width="2" marker-end="url(#arr-inherit)"/>
+
+  <!-- Asociación: Medico → Especialidad -->
+  <line x1="770" y1="450" x2="870" y2="150" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arr-assoc)"/>
+  <text x="820" y="320" fill="#e67e22" font-size="10">asociación</text>
+
+  <!-- Composición: SistemaGestion ◆─── Paciente -->
+  <line x1="330" y1="889" x2="490" y2="830" stroke="#3b82f6" stroke-width="1.5" marker-start="url(#arr-comp)" marker-end="url(#arr-comp-end)"/>
+  <text x="388" y="872" fill="#3b82f6" font-size="10">composición</text>
+
+  <!-- Composición: SistemaGestion ◆─── Cita -->
+  <line x1="330" y1="889" x2="490" y2="889" stroke="#3b82f6" stroke-width="1.5" marker-start="url(#arr-comp)" marker-end="url(#arr-comp-end)"/>
+
+  <!-- Agregación: Cita ◇── Paciente -->
+  <line x1="490" y1="820" x2="310" y2="686" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,3" marker-start="url(#arr-aggr)" marker-end="url(#arr-aggr-end)"/>
+  <text x="370" y="740" fill="#a78bfa" font-size="10">agregación</text>
+
+  <!-- Agregación: Cita ◇── Medico -->
+  <line x1="630" y1="750" x2="630" y2="688" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,3" marker-start="url(#arr-aggr)" marker-end="url(#arr-aggr-end)"/>
+
+  <!-- Agregación: Cita ◇── Consultorio -->
+  <line x1="770" y1="820" x2="1150" y2="220" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,3" marker-start="url(#arr-aggr)" marker-end="url(#arr-aggr-end)"/>
+
+</svg>
+</div>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item">
+    <svg width="40" height="14"><line x1="0" y1="7" x2="30" y2="7" stroke="#1abc9c" stroke-width="2"/><polygon points="30,3 40,7 30,11" fill="none" stroke="#1abc9c" stroke-width="1.5"/></svg>
+    Herencia (Generalización)
+  </div>
+  <div class="legend-item">
+    <svg width="40" height="14"><line x1="0" y1="7" x2="32" y2="7" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="5,3"/><polyline points="30,3 40,7 30,11" fill="none" stroke="#e67e22" stroke-width="1.5"/></svg>
+    Asociación
+  </div>
+  <div class="legend-item">
+    <svg width="48" height="14"><polygon points="0,7 6,3 12,7 6,11" fill="#3b82f6"/><line x1="12" y1="7" x2="40" y2="7" stroke="#3b82f6" stroke-width="1.5"/><polyline points="36,3 44,7 36,11" fill="none" stroke="#3b82f6" stroke-width="1.5"/></svg>
+    Composición (ciclo de vida dependiente)
+  </div>
+  <div class="legend-item">
+    <svg width="48" height="14"><polygon points="0,7 6,3 12,7 6,11" fill="none" stroke="#a78bfa" stroke-width="1.5"/><line x1="12" y1="7" x2="40" y2="7" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4,2"/><polyline points="36,3 44,7 36,11" fill="none" stroke="#a78bfa" stroke-width="1.5"/></svg>
+    Agregación (referencia independiente)
+  </div>
+  <div class="legend-item">
+    <svg width="16" height="16"><rect x="0" y="0" width="14" height="14" fill="#1a5276" stroke="#1abc9c" stroke-width="1.5" rx="2"/><text x="7" y="11" text-anchor="middle" fill="#1abc9c" font-size="9" font-family="Consolas">A</text></svg>
+    Clase Abstracta (ABC)
+  </div>
+  <div class="legend-item" style="color:#fbbf24;">
+    <span style="font-size:13px;">✦</span>&nbsp; Método abstracto / polimórfico
+  </div>
+  <div class="legend-item" style="color:#7dd3fc;">
+    <span>+</span>&nbsp; Público &nbsp;&nbsp; <span style="color:#94a3b8;">–</span>&nbsp; Privado &nbsp;&nbsp; <span style="color:#7dd3fc;">$</span>&nbsp; Estático (classmethod)
+  </div>
+</div>
+</body>
+</html>
